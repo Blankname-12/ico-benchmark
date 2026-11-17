@@ -1,0 +1,18 @@
+algorithm,variant,mean_rank
+GA,sigma0=0.02,1.500
+GA,sigma0=0.05,2.333
+GA,sigma0=0.10,2.167
+PSO,w=0.9->0.4,2.000
+PSO,w=0.729 固定,2.667
+PSO,w=0.4->0.9,1.333
+DE,F=0.5,CR=0.9,1.500
+DE,F=0.8,CR=0.9,3.000
+DE,F=0.5,CR=0.5,1.500
+SSA,ST=0.6,1.667
+SSA,ST=0.8,1.333
+RIME,sr=2,3.000
+RIME,sr=5,1.833
+RIME,sr=10,1.167
+SBOA,q=0.3,1.333
+SBOA,q=0.5,2.333
+SBOA,q=0.7,2.333

@@ -107,13 +107,16 @@ project/
 ├─ scripts/
 │  ├─ run_experiment.py  一键复现：实验 → 统计 → 绘图
 │  ├─ plot_results.py    只根据已有结果重绘图表
-│  └─ plot_functions.py  只画基准函数的二维示意图
+│  ├─ plot_functions.py  只画基准函数的二维示意图
+│  ├─ run_extra.py       维度（10/50）与种群规模（20/100）扩展实验
+│  ├─ run_sensitivity.py 参数敏感性实验（17 个变体）
+│  └─ run_cec2017.py     CEC2017 子集复跑（需可选依赖 opfunu-core）
 ├─ tests/                49 个单元测试
 ├─ docs/
 │  ├─ 计划.md
 │  ├─ 实验方案.md
 │  ├─ 参考文献.md
-│  ├─ 结果/              实验数据（CSV、NPZ、meta.json）
+│  ├─ 结果/              实验数据（CSV、NPZ、meta.json），含扩展、参数敏感性、CEC2017 子目录
 │  └─ 图/                收敛曲线与箱线图（PNG）
 └─ build/                临时输出，已加入 .gitignore
 ```

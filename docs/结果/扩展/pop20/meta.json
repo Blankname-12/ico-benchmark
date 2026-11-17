@@ -1,0 +1,36 @@
+{
+  "config": {
+    "functions": [
+      "sphere",
+      "rosenbrock",
+      "rastrigin",
+      "ackley",
+      "rotated_rastrigin",
+      "shifted_griewank"
+    ],
+    "algorithms": [
+      "GA",
+      "PSO",
+      "DE",
+      "GWO",
+      "SSA",
+      "RIME",
+      "SBOA"
+    ],
+    "runs": 10,
+    "max_iter": 1000,
+    "pop_size": 20,
+    "dim": 30,
+    "base_seed": 20261116,
+    "nfes_per_run": 20020
+  },
+  "environment": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "machine": "AMD64"
+  },
+  "elapsed_seconds": 22.603,
+  "generated_at": "2026-11-17 22:21:58"
+}
