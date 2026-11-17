@@ -21,7 +21,7 @@ OUT = ROOT / "docs" / "结果" / "CEC2017"
 OUT.mkdir(parents=True, exist_ok=True)
 
 DIM = 10
-RUNS = 10
+RUNS = 15
 BASE_SEED = 20261116
 
 rows = []

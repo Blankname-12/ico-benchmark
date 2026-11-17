@@ -130,9 +130,13 @@ def cliffs_delta(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def pairwise_wilcoxon(
-    rows: list[dict], reference: str | None = None
+    rows: list[dict], reference: str | None = None, paired: bool = True
 ) -> list[dict]:
-    """逐函数做两两 Wilcoxon 秩和检验（Mann-Whitney U，双侧）。
+    """逐函数做两两 Wilcoxon 检验，默认使用配对符号秩检验。
+
+    七种算法共享同一轮随机种子，第 r 次运行的最终值构成一对，因此用 Wilcoxon
+    符号秩检验（signed-rank）比秩和检验（rank-sum）更合适：配对检验消去运行间的
+    随机波动，功效更高。``paired=False`` 时退回 Mann-Whitney U 秩和检验。
 
     ``reference`` 非空时只与给定算法比较（例如只和基线 GA 比），减少检验次数。
     同一函数内的 p 值做 Holm 校正。
@@ -154,6 +158,11 @@ def pairwise_wilcoxon(
             a, b = per_algo[algo_a], per_algo[algo_b]
             if np.allclose(a.mean(), b.mean()):
                 stat, p = 0.0, 1.0  # 完全并列，无法拒绝原假设
+            elif paired and a.size == b.size and not np.allclose(a, b):
+                try:
+                    stat, p = stats.wilcoxon(a, b, zero_method="wilcox")
+                except ValueError:  # 差值全为零
+                    stat, p = 0.0, 1.0
             else:
                 stat, p = stats.mannwhitneyu(a, b, alternative="two-sided")
             p_values.append(float(p))
@@ -209,7 +218,7 @@ def friedman_test(rows: list[dict]) -> dict:
 # 落盘
 # ---------------------------------------------------------------------------
 def write_analysis(
-    rows: list[dict], out_dir: str | Path, reference: str | None = None
+    rows: list[dict], out_dir: str | Path, reference: str | None = None, paired: bool = True
 ) -> dict:
     """生成 summary.csv / wilcoxon.csv / friedman.csv 与 Markdown 汇总表。"""
     out = Path(out_dir)
@@ -217,7 +226,7 @@ def write_analysis(
 
     summary = summarize(rows)
     ranks = average_ranks(summary)
-    pairwise = pairwise_wilcoxon(rows, reference=reference)
+    pairwise = pairwise_wilcoxon(rows, reference=reference, paired=paired)
     friedman = friedman_test(rows)
 
     with (out / "summary.csv").open("w", newline="", encoding="utf-8-sig") as fh:

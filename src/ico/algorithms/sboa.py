@@ -37,10 +37,14 @@ class SecretaryBird(Algorithm):
         *,
         q: float = 0.5,
         eta: float = 1.5,
+        use_exploitation: bool = True,
     ) -> None:
         super().__init__(pop_size=pop_size, max_iter=max_iter, seed=seed)
         self.q = float(q)
         self.eta = float(eta)
+        self.use_exploitation = bool(use_exploitation)
+        if not self.use_exploitation:
+            self.evals_per_iter = 1  # 消融：去掉逃生阶段后每代只评估一次
 
     def _levy(self, dim: int) -> np.ndarray:
         """莱维飞行步长：0.01 × u·σ / |v|^(1/η)，σ 由 Γ 函数给出，η = 1.5。"""
@@ -56,7 +60,7 @@ class SecretaryBird(Algorithm):
     def _optimize(self, problem: Benchmark) -> tuple[np.ndarray, float, np.ndarray]:
         n, dim = self.pop_size, problem.dim
         # 评价预算决定实际迭代代数：每代 2 次评估
-        iterations = max(1, (self.max_nfes - self.pop_size) // (2 * self.pop_size))
+        iterations = max(1, (self.max_nfes - self.pop_size) // (self.evals_per_iter * self.pop_size))
 
         pop = self._init_population(problem)
         fit = self._evaluate(problem, pop)
@@ -86,6 +90,14 @@ class SecretaryBird(Algorithm):
             improved = candidate_fit < fit
             pop[improved] = candidate[improved]
             fit[improved] = candidate_fit[improved]
+
+            if not self.use_exploitation:
+                index = int(np.argmin(fit))
+                if fit[index] < best_f:
+                    best_f = float(fit[index])
+                    best_x = pop[index].copy()
+                history.append(best_f)
+                continue
 
             # ---------- 开发：逃生 ----------
             r3 = self.rng.random((n, 1))

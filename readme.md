@@ -68,6 +68,7 @@ cd project
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+# 需要跑 CEC 子集时：pip install -r requirements-cec.txt
 
 python scripts\run_experiment.py      # 完整实验：6 函数 × 6 算法 × 30 次，本机约 110 秒
 python -m pytest                      # 单元测试，49 个用例
@@ -110,7 +111,10 @@ project/
 │  ├─ plot_functions.py  只画基准函数的二维示意图
 │  ├─ run_extra.py       维度（10/50）与种群规模（20/100）扩展实验
 │  ├─ run_sensitivity.py 参数敏感性实验（17 个变体）
-│  └─ run_cec2017.py     CEC2017 子集复跑（需可选依赖 opfunu-core）
+│  ├─ run_cec2017.py     CEC2017 子集复跑（需可选依赖 opfunu-core）
+│  ├─ run_cec2022.py     CEC2022 子集复跑（同上）
+│  ├─ run_ablation.py    消融实验（GA 的 μ+λ、SBOA 的逃生阶段）
+│  └─ run_all.py         一键复现全部实验
 ├─ tests/                49 个单元测试
 ├─ docs/
 │  ├─ 计划.md

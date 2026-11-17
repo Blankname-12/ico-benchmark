@@ -35,6 +35,7 @@ class GeneticAlgorithm(Algorithm):
         alpha: float = 0.5,
         sigma0: float = 0.05,
         tournament_size: int = 3,
+        plus_selection: bool = True,
     ) -> None:
         super().__init__(pop_size=pop_size, max_iter=max_iter, seed=seed)
         self.pc = float(pc)
@@ -42,6 +43,7 @@ class GeneticAlgorithm(Algorithm):
         self.alpha = float(alpha)
         self.sigma0 = float(sigma0)
         self.tournament_size = int(tournament_size)
+        self.plus_selection = bool(plus_selection)
 
     # ---- 算子 -----------------------------------------------------------
     def _tournament(self, pop: np.ndarray, fit: np.ndarray, n: int) -> np.ndarray:
@@ -103,10 +105,15 @@ class GeneticAlgorithm(Algorithm):
             child_fit = self._evaluate(problem, children)
 
             # 3) (μ + λ) 精英保留：父代适应度已知，无需重复评价
-            merged = np.vstack([pop, children])
-            merged_fit = np.concatenate([fit, child_fit])
-            keep = np.argsort(merged_fit)[: self.pop_size]
-            pop, fit = merged[keep], merged_fit[keep]
+            if self.plus_selection:
+                merged = np.vstack([pop, children])
+                merged_fit = np.concatenate([fit, child_fit])
+                keep = np.argsort(merged_fit)[: self.pop_size]
+                pop, fit = merged[keep], merged_fit[keep]
+            else:
+                elite_idx = np.argsort(fit)[:2]
+                pop = np.vstack([pop[elite_idx], children])
+                fit = np.concatenate([fit[elite_idx], child_fit])
 
             if fit[0] < best_f:
                 best_f = float(fit[0])
