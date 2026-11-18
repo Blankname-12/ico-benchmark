@@ -17,11 +17,18 @@ import numpy as np  # noqa: E402
 from ico.algorithms import ALGORITHM_KEYS, ALGORITHMS  # noqa: E402
 from ico.cec import CEC2017_SUBSET, make_cec_problem  # noqa: E402
 
-OUT = ROOT / "docs" / "结果" / "CEC2017"
-OUT.mkdir(parents=True, exist_ok=True)
+import argparse
 
-DIM = 10
-RUNS = 15
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--dim", type=int, default=10)
+_parser.add_argument("--runs", type=int, default=15)
+_parser.add_argument("--out", default="docs/结果/CEC2017")
+_args = _parser.parse_args()
+
+DIM = _args.dim
+RUNS = _args.runs
+OUT = ROOT / _args.out
+OUT.mkdir(parents=True, exist_ok=True)
 BASE_SEED = 20261116
 
 rows = []

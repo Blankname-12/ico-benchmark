@@ -17,9 +17,6 @@ import numpy as np  # noqa: E402
 
 from ico.algorithms import ALGORITHM_KEYS, ALGORITHMS  # noqa: E402
 
-OUT = ROOT / "docs" / "结果" / "CEC2022"
-OUT.mkdir(parents=True, exist_ok=True)
-
 CASES = {
     "cec2022_f1": ("F12022", "CEC2022 F1（单峰）"),
     "cec2022_f3": ("F32022", "CEC2022 F3（单峰）"),
@@ -29,8 +26,18 @@ CASES = {
     "cec2022_f11": ("F112022", "CEC2022 F11（组合）"),
 }
 
-DIM = 10
-RUNS = 10
+import argparse
+
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--dim", type=int, default=10)
+_parser.add_argument("--runs", type=int, default=10)
+_parser.add_argument("--out", default="docs/结果/CEC2022")
+_args = _parser.parse_args()
+
+DIM = _args.dim
+RUNS = _args.runs
+OUT = ROOT / _args.out
+OUT.mkdir(parents=True, exist_ok=True)
 BASE_SEED = 20261116
 
 
