@@ -3,7 +3,7 @@
 
 用法::
 
-    python scripts/run_experiment.py                 # 完整实验（30 次 × 6 函数 × 3 算法）
+    python scripts/run_experiment.py                 # 完整实验（30 次 × 6 函数 × 7 算法）
     python scripts/run_experiment.py --quick         # 冒烟测试（几十秒，输出到 build/quick）
     python scripts/run_experiment.py --runs 10       # 临时减少重复次数
 
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from ico.algorithms import ALGORITHM_KEYS  # noqa: E402
 from ico.analysis import write_analysis  # noqa: E402
 from ico.experiment import ExperimentConfig, run_benchmark  # noqa: E402
 from ico.plots import plot_boxplots, plot_convergence, plot_landscapes  # noqa: E402
@@ -35,14 +36,14 @@ def _resolve(path_text: str) -> Path:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="GA / PSO / SSA 在基准函数上的对比实验（题目 B）",
+        description="七种智能优化算法的基准对比实验",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--functions", nargs="+", default=list(FUNCTION_KEYS), help="测试函数 key")
     parser.add_argument(
         "--algorithms",
         nargs="+",
-        default=["GA", "PSO", "DE", "GWO", "SSA", "RIME", "SBOA"],
+        default=list(ALGORITHM_KEYS),
         help="算法 key",
     )
     parser.add_argument("--runs", type=int, default=30, help="每个组合的独立重复次数")

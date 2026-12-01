@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ico-benchmark"
 version = "0.1.0"
-description = "《智能计算导论》课程设计：GA / PSO / SSA 在基准函数上的 Benchmark 对比实验"
+description = "Reproducible benchmark for seven population-based optimization algorithms"
 readme = "readme.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -16,6 +16,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+
+[project.urls]
+Repository = "https://github.com/Blankname-12/ico-benchmark"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

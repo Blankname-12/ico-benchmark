@@ -24,3 +24,7 @@ jobs:
         run: python -m pytest -q
       - name: Smoke test pipeline
         run: python scripts/run_experiment.py --quick
+      - name: Recompute paired comparisons from saved histories
+        run: python scripts/analyze_rank_sum.py
+      - name: Summarize fixed-budget results
+        run: python scripts/run_controlled.py build/controlled --from-csv docs/结果/固定预算/controlled_runs.csv

@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import csv
-import json
 import sys
 from pathlib import Path
 
@@ -72,10 +71,7 @@ for algo, variants in families.items():
         ranked[(algo, variant)] = totals[variant] / len(FUNCTION_KEYS)
 
 (OUT / "ablation_summary.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
-(ROOT.parent / "report" / "_ablation.json").write_text(
-    json.dumps({f"{k[0]}|{k[1]}": v for k, v in ranked.items()}, ensure_ascii=False, indent=2),
-    encoding="utf-8",
-)
+# 报告用的 report/data/ablation_ranks.json 由 report/build_data.py 从该 CSV 生成，这里不再写。
 print("\n消融平均排名（1 = 更好）")
 for (algo, variant), rank in ranked.items():
     print(f"  {algo:5} {variant:16} {rank:.2f}")
